@@ -41,7 +41,6 @@ The dataset contains transaction-level information, including invoice numbers, p
 - DISTINCT
 - CASE WHEN
 - Common Table Expressions (CTEs)
-- Subqueries
 - Window Functions
 - DENSE_RANK() and LAG()
 - Date and String Functions
@@ -75,6 +74,20 @@ This project covers 20 practical SQL business questions:
 19. Customer Retention Analysis
 20. Customer Purchase Frequency Analysis
 
+## SQL Scripts
+
+The SQL queries are organised into seven separate files:
+
+| File | Analysis |
+|---|---|
+| [01_data_exploration.sql](sql/01_data_exploration.sql) | Data Exploration |
+| [02_data_quality_analysis.sql](sql/02_data_quality_analysis.sql) | Data Quality and Duplicate Analysis |
+| [03_cancellation_returns_analysis.sql](sql/03_cancellation_returns_analysis.sql) | Cancellations and Negative Quantities |
+| [04_sales_analysis.sql](sql/04_sales_analysis.sql) | Overall and Country-wise Sales |
+| [05_product_analysis.sql](sql/05_product_analysis.sql) | Product Performance |
+| [06_revenue_trend_analysis.sql](sql/06_revenue_trend_analysis.sql) | Monthly Trends and Revenue Growth |
+| [07_customer_analysis.sql](sql/07_customer_analysis.sql) | Customer Analysis and Segmentation |
+
 ## Key Findings
 
 | Metric | Result |
@@ -88,17 +101,20 @@ This project covers 20 practical SQL business questions:
 | Positive-Quantity Units Sold | 5,660,981 |
 | Cancelled Invoice Records | 9,288 |
 | Extra Duplicate Records | 5,270 |
+| Average Order Value | £513.54 |
 
 **Note:** Extra duplicate records were identified using selected transaction columns. They do not necessarily represent exact full-row duplicates.
 
 ## Business Insights
 
-- November 2011 recorded the highest monthly revenue in the dataset.
-- The United Kingdom contributed the largest share of sales revenue.
+- November 2011 recorded the highest monthly revenue of £1,509,496.33.
+- The United Kingdom generated the highest sales revenue.
 - Product rankings differ depending on whether performance is measured by quantity sold or revenue generated.
 - Customer segmentation helps identify high-value, medium-value, and low-value customers.
 - Customer retention analysis identifies customers who made purchases across multiple months.
 - Revenue was calculated using `SUM(Quantity * UnitPrice)` for positive-quantity transactions.
+
+For detailed findings and business recommendations, see [Business Insights](insights/business_insights.md).
 
 **Data Consideration:** December 2011 contains records only through December 9, so it represents an incomplete month.
 
@@ -108,12 +124,19 @@ This project covers 20 practical SQL business questions:
 online-retail-sql-data-analysis/
 │
 ├── README.md
-│
-├── dataset/
+├── LICENSE
 │
 ├── sql/
+│   ├── 01_data_exploration.sql
+│   ├── 02_data_quality_analysis.sql
+│   ├── 03_cancellation_returns_analysis.sql
+│   ├── 04_sales_analysis.sql
+│   ├── 05_product_analysis.sql
+│   ├── 06_revenue_trend_analysis.sql
+│   └── 07_customer_analysis.sql
 │
 └── insights/
+    └── business_insights.md
 ```
 
 ## Learning Outcomes
